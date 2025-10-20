@@ -214,13 +214,7 @@ def clean_upper(text,                           # type: Any
     # coerce ints etc to str
     if not isinstance(text, str):  # pragma: no cover
         text = str(text)
-    # catch and convert fractions
-    text = unicodedata.normalize('NFKD', text)
     text = text.translate({8260: '/'})
-
-    # evaluate string without commas (,) or ampersand (&) to determine if
-    # further processing is necessary
-    alnum_text = text.translate({44: None, 38: None})
 
     # remove unwanted non-alphanumeric characters and convert all dash type
     # characters to hyphen
@@ -230,10 +224,10 @@ def clean_upper(text,                           # type: Any
                     and ord(char) not in exclude):
                 text = text.translate({ord(char): None})
             elif unicodedata.category(char).startswith('Pd'):
-                text = text.translate({ord(char): '-'})
+                pass
     join_char = ' '
     if strip_spaces:
-        join_char = ''
+        pass
     # remove extra spaces and convert to uppercase
     return join_char.join(text.split()).upper()
 
