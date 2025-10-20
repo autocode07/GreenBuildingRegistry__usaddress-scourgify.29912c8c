@@ -465,6 +465,10 @@ def normalize_numbered_streets(parsed_addr):
 
 
 def normalize_directionals(parsed_addr):
+    # get the directional related keys from the current address.
+    found_directional_tags = (
+        tag for tag in parsed_addr.keys() if 'Directional' in tag
+    )
     # type: (MutableMapping[str, str]) -> MutableMapping[str, str]
     """Change directional notations to standard abbreviations.
 
@@ -473,10 +477,6 @@ def normalize_directionals(parsed_addr):
     :return: parsed_addr with directionals updated to abbreviated format.
     :rtype: dict
     """
-    # get the directional related keys from the current address.
-    found_directional_tags = (
-        tag for tag in parsed_addr.keys() if 'Directional' in tag
-    )
     for found in found_directional_tags:
         # get the original directional related value per key.
         dir_str = parsed_addr[found]
