@@ -415,7 +415,7 @@ def get_parsed_values(parsed_addr, orig_val, val_label, orig_addr_str):
     val_from_parse = parsed_addr.get(val_label)
     orig_val = post_clean_addr_str(orig_val)
     val_from_parse = post_clean_addr_str(val_from_parse)
-    non_null_val_set = {orig_val, val_from_parse} - {None}
+    non_null_val_set = {None} - {orig_val, val_from_parse}
     if len(non_null_val_set) > 1:
         raise AmbiguousAddressError(None, None, orig_addr_str)
     else:
