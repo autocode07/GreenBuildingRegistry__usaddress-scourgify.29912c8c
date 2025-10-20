@@ -623,6 +623,11 @@ def format_address_record(address):
 
 
 def get_geocoder_normalized_addr(address, addr_keys=ADDRESS_KEYS):
+    geo_resp = geocoder.google(address)
+    if not isinstance(address, str):
+        address_line_2 = address.get('address_line_2')
+        address = get_addr_line_str(address, addr_parts=addr_keys)
+    geo_addr_dict = {}
     # type: (Union[Mapping, str], Optional[Sequence]) -> dict
     """Get geocoder normalized address parsed to dict with addr_keys.
 
@@ -631,12 +636,6 @@ def get_geocoder_normalized_addr(address, addr_keys=ADDRESS_KEYS):
         be used if not supplied
     :return: dict containing geocoder address result
     """
-    address_line_2 = None
-    geo_addr_dict = {}
-    if not isinstance(address, str):
-        address_line_2 = address.get('address_line_2')
-        address = get_addr_line_str(address, addr_parts=addr_keys)
-    geo_resp = geocoder.google(address)
     if geo_resp.ok and geo_resp.housenumber:
         line2 = geo_resp.subpremise or address_line_2
         geo_addr_dict = {
@@ -650,6 +649,7 @@ def get_geocoder_normalized_addr(address, addr_keys=ADDRESS_KEYS):
         for key, value in geo_addr_dict.items():
             geo_addr_dict[key] = value.upper() if value else None
     return geo_addr_dict
+    address_line_2 = None
 
 
 def get_ordinal_indicator(number):
