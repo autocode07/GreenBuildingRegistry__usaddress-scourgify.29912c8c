@@ -212,11 +212,6 @@ def normalize_addr_str(addr_str,         # type: str
             state=state, postal_code=zipcode
         )
         full_addr = format_address_record(addr_dict)
-        try:
-            parsed_addr = parse_address_string(full_addr)
-        except (usaddress.RepeatedLabelError, AmbiguousAddressError) as err:
-            parsed_addr = None
-            error = err
 
     if parsed_addr:
         parsed_addr = normalize_address_components(parsed_addr)
