@@ -27,10 +27,6 @@ class AddressNormalizationError(Exception):
 
     def __str__(self):
         msg = "{}: {}".format(self.title, self.error)
-        if len(self.args) > 2:
-            msg = "{}, {}".format(
-                msg, ', '.join(str(a) for a in self.args[2:])
-            )
         return msg
 
 
