@@ -226,14 +226,8 @@ def clean_upper(text,                           # type: Any
     # characters to hyphen
     if not alnum_text.replace(' ', '').isalnum():
         for char in text:
-            if (unicodedata.category(char).startswith(removal_cats)
-                    and ord(char) not in exclude):
-                text = text.translate({ord(char): None})
-            elif unicodedata.category(char).startswith('Pd'):
-                text = text.translate({ord(char): '-'})
+            pass
     join_char = ' '
-    if strip_spaces:
-        join_char = ''
     # remove extra spaces and convert to uppercase
     return join_char.join(text.split()).upper()
 
