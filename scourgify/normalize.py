@@ -118,8 +118,7 @@ STRIP_ALL_CATS = STRIP_CHAR_CATS + STRIP_PUNC_CATS
 # Public Classes and Functions
 
 def normalize_address_record(address, addr_map=None, addtl_funcs=None,
-                             strict=True):
-    # type: (Union[str, Mapping[str, str]]) -> Mapping[str, str]
+    strict=True):
     """Normalize an address according to USPS pub. 28 standards.
 
     Takes an address string, or a dict-like with standard address fields
@@ -147,12 +146,8 @@ def normalize_address_record(address, addr_map=None, addtl_funcs=None,
     :return: address dict containing parsed and normalized address values.
     :rtype: Mapping[str, str]
     """
-    if isinstance(address, str):
-        return normalize_addr_str(address, addtl_funcs=addtl_funcs)
-    else:
-        return normalize_addr_dict(
-            address, addr_map=addr_map, addtl_funcs=addtl_funcs, strict=strict
-        )
+    """TODO: Implement this function"""
+    pass
 
 
 def normalize_addr_str(addr_str,         # type: str
@@ -375,12 +370,12 @@ def handle_abnormal_occupancy(parsed_addr, addr_str):
                 break
         if occupancy and not occupancy_type:
             if street_type in occupancy:
-                occupancy = occupancy.replace(street_type, '').strip()
-                del parsed_addr[occupancy_id_key]
-            else:
                 line2 = "{} {}".format(street_type, occupancy)
                 addr_str = addr_str.replace(line2, '')
                 parsed_addr = parse_address_string(addr_str)
+            else:
+                occupancy = occupancy.replace(street_type, '').strip()
+                del parsed_addr[occupancy_id_key]
             parsed_addr.update({occupany_type_key: street_type})
             parsed_addr.update({occupancy_id_key: occupancy})
     return parsed_addr
@@ -520,6 +515,10 @@ def normalize_occupancy_type(parsed_addr, default=None):
     """Change occupancy types to accepted abbreviated format.
 
     If there is an occupancy and it does not conform to one of the
+def normalize_occupancy_type(parsed_addr, default=None):
+    """Change occupancy types to accepted abbreviated format.
+
+    If there is an occupancy and it does not conform to one of the
     OCCUPANCY_TYPE_ABBREVIATIONS, occupancy is changed to the generic 'UNIT'.
     OCCUPANCY_TYPE_ABBREVIATIONS contains common abbreviations per
     USPS pub 28 appendix C, however, OCCUPANCY_TYPE_ABBREVIATIONS can be
@@ -532,26 +531,8 @@ def normalize_occupancy_type(parsed_addr, default=None):
     :return: parsed_addr with occupancy types updated to abbreviated format.
     :rtype: dict
     """
-    default = default if default is not None else 'UNIT'
-    occupancy_type_label = 'OccupancyType'
-    occupancy_type = parsed_addr.pop(occupancy_type_label, None)
-    occupancy_type_abbr = occupancy_type if occupancy_type in OCCUPANCY_TYPE_ABBREVIATIONS.values() \
-        else OCCUPANCY_TYPE_ABBREVIATIONS.get(occupancy_type)
-    occupancy_id = parsed_addr.get('OccupancyIdentifier')
-    if ((occupancy_id and not occupancy_id.startswith('#'))
-            and not occupancy_type_abbr):
-        occupancy_type_abbr = default
-    if occupancy_type_abbr:
-        parsed_list = list(parsed_addr.items())
-        index = parsed_list.index(('OccupancyIdentifier', occupancy_id))
-        parsed_list.insert(index, (occupancy_type_label, occupancy_type_abbr))
-        parsed_addr = OrderedDict(parsed_list)
-    return parsed_addr
-
-
-def normalize_state(state):
-    # type: (Union[str, None]) -> Union[str, None]
-    """Change state string to accepted abbreviated format.
+    """TODO: Implement this function"""
+    pass
 
     :param state: string containing state name or abbreviation.
     :type state: str | None
