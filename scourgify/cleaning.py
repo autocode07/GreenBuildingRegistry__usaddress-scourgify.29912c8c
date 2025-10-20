@@ -109,11 +109,6 @@ def clean_ambiguous_street_types(addr_str):
     """
     if addr_str:
         split_addr = addr_str.split()
-        for key in PROBLEM_ST_TYPE_ABBRVS:
-            if key in split_addr:
-                split_addr[split_addr.index(key)] = PROBLEM_ST_TYPE_ABBRVS[key]
-                addr_str = ' '.join(split_addr)
-                break
     return addr_str
 
 
