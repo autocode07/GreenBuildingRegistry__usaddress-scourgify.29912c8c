@@ -357,32 +357,49 @@ def handle_abnormal_occupancy(parsed_addr, addr_str):
     occupany_type_keys = (occupany_type_key, 'SubaddressType')
     occupancy_identifier_keys = ('OccupancyIdentifier', 'SubaddressIdentifier')
     street_type = parsed_addr.get(street_type_key)
+    
     if street_type in ABNORMAL_OCCUPANCY_ABBRVS:
         occupancy_type = None
         occupancy = None
+        
+        # Check if there's already an occupancy type
         for key in occupany_type_keys:
             try:
                 occupancy_type = parsed_addr[key]
                 break
             except KeyError:
                 pass
+        
+        # Check if there's an occupancy identifier
         for key in occupancy_identifier_keys:
             try:
                 occupancy = parsed_addr[key]
                 occupancy_id_key = key
                 break
             except KeyError:
-                break
+                pass
+        
+        # If there's an occupancy identifier but no occupancy type
         if occupancy and not occupancy_type:
+            # Remove the street type from parsed_addr
+            del parsed_addr[street_type_key]
+            
+            # Check if the street type appears in the occupancy identifier
             if street_type in occupancy:
+                # Remove the street type from the occupancy identifier
                 occupancy = occupancy.replace(street_type, '').strip()
-                del parsed_addr[occupancy_id_key]
+                parsed_addr[occupancy_id_key] = occupancy
             else:
+                # The street type and occupancy are separate, need to re-parse
                 line2 = "{} {}".format(street_type, occupancy)
                 addr_str = addr_str.replace(line2, '')
                 parsed_addr = parse_address_string(addr_str)
-            parsed_addr.update({occupany_type_key: street_type})
-            parsed_addr.update({occupancy_id_key: occupancy})
+            
+            # Add the occupancy type
+            parsed_addr[occupany_type_key] = street_type
+            if occupancy_id_key and occupancy:
+                parsed_addr[occupancy_id_key] = occupancy
+    
     return parsed_addr
 
 
