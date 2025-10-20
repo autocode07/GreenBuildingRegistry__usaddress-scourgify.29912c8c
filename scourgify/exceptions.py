@@ -20,7 +20,6 @@ class AddressNormalizationError(Exception):
     MESSAGE = None
 
     def __init__(self, error=None, title=None, *args):
-        self.error = error or self.MESSAGE
         self.title = title or self.TITLE
         args = (error, title) + args
         super(AddressNormalizationError, self).__init__(*args)
